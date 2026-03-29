@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAT Geometry Formulas — Cheat Sheet by Mohit Agarwal</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #0B0C15;
+  --surface:  #12131F;
+  --surface2: #1A1B2E;
+  --border:   #252640;
+  --white:    #F0EEE8;
+  --dim:      #7A7A9A;
+  --gold:     #E8B84B;
+  --gold2:    #F5D070;
+  --teal:     #22D3B0;
+  --teal2:    #6EECD7;
+  --rose:     #F06678;
+  --rose2:    #FFB3BB;
+  --blue:     #5B8FF9;
+  --blue2:    #A8C4FF;
+  --violet:   #A855F7;
+  --violet2:  #D8B4FE;
+  --orange:   #FB8C3A;
+  --orange2:  #FFC29E;
+  --green:    #4ADE80;
+  --green2:   #A7F3C8;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Crimson Pro', Georgia, serif;
+  background: var(--bg);
+  color: var(--white);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── BACKGROUND GRID ── */
+body::before {
+  content:'';
+  position:fixed; inset:0; z-index:0;
+  background-image:
+    linear-gradient(rgba(91,143,249,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(91,143,249,0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events:none;
+}
+
+/* ── GEOMETRIC DECORATIONS ── */
+.geo-bg {
+  position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden;
+}
+.geo-bg svg { position:absolute; opacity:0.04; }
+
+/* ── WRAPPER ── */
+.wrapper {
+  position: relative; z-index:1;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+
+/* ── HERO HEADER ── */
+.hero {
+  text-align: center;
+  padding: 52px 20px 32px;
+  position: relative;
+}
+
+.hero-badge {
+  display: inline-flex; align-items:center; gap:8px;
+  background: rgba(232,184,75,0.12);
+  border: 1px solid rgba(232,184,75,0.35);
+  color: var(--gold);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; font-weight:600; letter-spacing:3px; text-transform:uppercase;
+  padding: 7px 18px; border-radius:100px;
+  margin-bottom: 20px;
+  animation: fadeIn .6s ease both;
+}
+
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(52px, 10vw, 108px);
+  line-height: .88; letter-spacing:3px;
+  animation: fadeIn .6s ease .1s both;
+}
+.hero-title .t1 { color: var(--white); display:block; }
+.hero-title .t2 { color: var(--gold); display:block; }
+
+.hero-sub {
+  font-size: 18px; color: var(--dim); margin-top:14px; font-style:italic;
+  animation: fadeIn .6s ease .2s both;
+}
+
+.hero-rule {
+  width: 80px; height:3px;
+  background: linear-gradient(90deg, var(--teal), var(--gold), var(--rose));
+  margin: 20px auto 0;
+  animation: scaleW .7s ease .3s both;
+}
+
+/* section badges */
+.topic-count {
+  display:flex; gap:16px; justify-content:center; flex-wrap:wrap;
+  margin-top:22px;
+  animation: fadeIn .6s ease .35s both;
+}
+.tc { 
+  font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600;
+  padding:5px 14px; border-radius:6px; letter-spacing:1px;
+}
+.tc-g{background:rgba(34,211,176,0.12);color:var(--teal);border:1px solid rgba(34,211,176,0.2);}
+.tc-r{background:rgba(240,102,120,0.12);color:var(--rose);border:1px solid rgba(240,102,120,0.2);}
+.tc-b{background:rgba(91,143,249,0.12);color:var(--blue);border:1px solid rgba(91,143,249,0.2);}
+.tc-v{background:rgba(168,85,247,0.12);color:var(--violet);border:1px solid rgba(168,85,247,0.2);}
+.tc-o{background:rgba(251,140,58,0.12);color:var(--orange);border:1px solid rgba(251,140,58,0.2);}
+.tc-gr{background:rgba(74,222,128,0.12);color:var(--green);border:1px solid rgba(74,222,128,0.2);}
+
+/* ── FACULTY STRIP ── */
+.fac-strip {
+  display:flex; align-items:center; justify-content:center; gap:16px;
+  flex-wrap:wrap; text-align:center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius:14px; padding:16px 28px;
+  margin-bottom:44px;
+  animation: fadeIn .6s ease .4s both;
+}
+.fac-av {
+  width:46px; height:46px; border-radius:50%;
+  background: linear-gradient(135deg, var(--gold), var(--orange));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Bebas Neue',sans-serif; font-size:20px; color:var(--bg);
+  flex-shrink:0;
+}
+.fac-name { font-family:'Bebas Neue',sans-serif; font-size:22px; letter-spacing:2px; color:var(--gold); }
+.fac-meta { font-size:13px; color:var(--dim); margin-top:2px; font-style:italic; }
+.fac-div { width:1px; height:36px; background:var(--border); }
+.fac-ph { font-family:'JetBrains Mono',monospace; font-size:16px; font-weight:600; color:var(--teal); }
+.fac-ph-l { font-size:10px; color:var(--dim); letter-spacing:2px; text-transform:uppercase; margin-bottom:2px; }
+.fac-badge { background:var(--gold); color:var(--bg); font-weight:700; font-size:12px; padding:7px 14px; border-radius:7px; letter-spacing:.5px; white-space:nowrap; }
+
+/* ── SECTION HEADERS ── */
+.sec-header {
+  display:flex; align-items:center; gap:14px;
+  margin: 44px 0 22px;
+}
+.sec-icon {
+  width:48px; height:48px; border-radius:12px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  font-size:22px;
+}
+.sec-title-wrap { flex:1; }
+.sec-label {
+  font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600;
+  letter-spacing:3px; text-transform:uppercase; margin-bottom:3px;
+}
+.sec-name {
+  font-family:'Bebas Neue',sans-serif; font-size:34px; letter-spacing:2px; line-height:1;
+}
+.sec-line { flex:1; height:1px; background:var(--border); }
+
+/* colour themes per section */
+.theme-teal  .sec-icon{background:rgba(34,211,176,0.1);border:1px solid rgba(34,211,176,0.2);}
+.theme-teal  .sec-label{color:var(--teal);}
+.theme-teal  .sec-name{color:var(--white);}
+.theme-rose  .sec-icon{background:rgba(240,102,120,0.1);border:1px solid rgba(240,102,120,0.2);}
+.theme-rose  .sec-label{color:var(--rose);}
+.theme-blue  .sec-icon{background:rgba(91,143,249,0.1);border:1px solid rgba(91,143,249,0.2);}
+.theme-blue  .sec-label{color:var(--blue);}
+.theme-violet .sec-icon{background:rgba(168,85,247,0.1);border:1px solid rgba(168,85,247,0.2);}
+.theme-violet .sec-label{color:var(--violet);}
+.theme-orange .sec-icon{background:rgba(251,140,58,0.1);border:1px solid rgba(251,140,58,0.2);}
+.theme-orange .sec-label{color:var(--orange);}
+.theme-green  .sec-icon{background:rgba(74,222,128,0.1);border:1px solid rgba(74,222,128,0.2);}
+.theme-green  .sec-label{color:var(--green);}
+.theme-gold   .sec-icon{background:rgba(232,184,75,0.1);border:1px solid rgba(232,184,75,0.2);}
+.theme-gold   .sec-label{color:var(--gold);}
+
+/* ── CARD GRID ── */
+.card-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap:16px;
+}
+.card-grid-2 { grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); }
+.card-grid-3 { grid-template-columns: repeat(3, 1fr); }
+
+/* ── FORMULA CARD ── */
+.fcard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 0;
+  overflow: hidden;
+  transition: transform .2s, box-shadow .2s;
+  animation: fadeIn .5s ease both;
+}
+.fcard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 36px rgba(0,0,0,0.4);
+}
+
+.fcard-header {
+  padding: 14px 18px 10px;
+  border-bottom: 1px solid var(--border);
+  display:flex; align-items:center; gap:10px;
+}
+.fcard-icon { font-size:20px; flex-shrink:0; }
+.fcard-name {
+  font-family:'Bebas Neue',sans-serif; font-size:18px; letter-spacing:1.5px;
+}
+.fcard-tag {
+  margin-left:auto; font-family:'JetBrains Mono',monospace;
+  font-size:9px; font-weight:600; letter-spacing:1.5px;
+  padding:3px 8px; border-radius:4px; text-transform:uppercase;
+}
+
+.fcard-body { padding: 14px 18px 16px; }
+
+/* formula row */
+.frow {
+  display:flex; align-items:flex-start; gap:10px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.frow:last-child { border-bottom:none; padding-bottom:0; }
+.frow-label {
+  font-size:12px; color:var(--dim); font-style:italic;
+  min-width:90px; flex-shrink:0; padding-top:2px; line-height:1.4;
+}
+.frow-formula {
+  font-family:'JetBrains Mono',monospace;
+  font-size:13px; font-weight:500; line-height:1.6;
+  flex:1;
+}
+
+/* figure shape */
+.fcard-figure {
+  display:flex; justify-content:center; align-items:center;
+  padding: 16px 18px 4px;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+}
+.fcard-figure svg { max-width:140px; max-height:90px; }
+
+/* special formula display */
+.formula-big {
+  font-family:'JetBrains Mono',monospace;
+  font-size:15px; font-weight:600;
+  padding: 10px 14px;
+  border-radius:8px; margin-bottom:8px;
+  display:block; text-align:center; line-height:1.8;
+}
+
+/* colour helpers */
+.c-teal   { color:var(--teal);   }
+.c-rose   { color:var(--rose);   }
+.c-blue   { color:var(--blue);   }
+.c-violet { color:var(--violet); }
+.c-orange { color:var(--orange); }
+.c-gold   { color:var(--gold);   }
+.c-green  { color:var(--green);  }
+.c-white  { color:var(--white);  }
+.c-dim    { color:var(--dim);    }
+
+.bg-teal   { background:rgba(34,211,176,0.08);  }
+.bg-rose   { background:rgba(240,102,120,0.08); }
+.bg-blue   { background:rgba(91,143,249,0.08);  }
+.bg-violet { background:rgba(168,85,247,0.08);  }
+.bg-orange { background:rgba(251,140,58,0.08);  }
+.bg-gold   { background:rgba(232,184,75,0.08);  }
+.bg-green  { background:rgba(74,222,128,0.08);  }
+
+/* header colour combos */
+.hd-teal   { background:rgba(34,211,176,0.07);  border-bottom-color:rgba(34,211,176,0.12);   }
+.hd-rose   { background:rgba(240,102,120,0.07); border-bottom-color:rgba(240,102,120,0.12);  }
+.hd-blue   { background:rgba(91,143,249,0.07);  border-bottom-color:rgba(91,143,249,0.12);   }
+.hd-violet { background:rgba(168,85,247,0.07);  border-bottom-color:rgba(168,85,247,0.12);   }
+.hd-orange { background:rgba(251,140,58,0.07);  border-bottom-color:rgba(251,140,58,0.12);   }
+.hd-gold   { background:rgba(232,184,75,0.07);  border-bottom-color:rgba(232,184,75,0.12);   }
+.hd-green  { background:rgba(74,222,128,0.07);  border-bottom-color:rgba(74,222,128,0.12);   }
+.tag-teal   { background:rgba(34,211,176,0.15);  color:var(--teal);   }
+.tag-rose   { background:rgba(240,102,120,0.15); color:var(--rose);   }
+.tag-blue   { background:rgba(91,143,249,0.15);  color:var(--blue);   }
+.tag-violet { background:rgba(168,85,247,0.15);  color:var(--violet); }
+.tag-orange { background:rgba(251,140,58,0.15);  color:var(--orange); }
+.tag-gold   { background:rgba(232,184,75,0.15);  color:var(--gold);   }
+.tag-green  { background:rgba(74,222,128,0.15);  color:var(--green);  }
+
+/* highlight box */
+.hbox {
+  padding:10px 14px; border-radius:8px; margin-top:8px;
+  font-size:13px; line-height:1.7;
+}
+
+/* triplets table */
+.triplet-grid {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:4px;
+}
+.triplet {
+  background:var(--surface2); border-radius:8px; padding:8px;
+  text-align:center; font-family:'JetBrains Mono',monospace;
+  font-size:13px; font-weight:600; color:var(--white); border:1px solid var(--border);
+}
+.triplet.starred { border-color:rgba(232,184,75,0.4); color:var(--gold); }
+
+/* divider */
+.divider {
+  height:1px; background:linear-gradient(90deg,transparent,var(--border),transparent);
+  margin:8px 0;
+}
+
+/* note tag */
+.note {
+  display:inline-flex; align-items:center; gap:5px;
+  font-size:11.5px; font-style:italic; color:var(--dim);
+  margin-top:6px;
+}
+
+/* important badge */
+.imp {
+  display:inline-block; font-family:'JetBrains Mono',monospace;
+  font-size:9px; font-weight:700; letter-spacing:1.5px;
+  background:rgba(232,184,75,0.18); color:var(--gold);
+  border:1px solid rgba(232,184,75,0.3);
+  padding:2px 7px; border-radius:4px; text-transform:uppercase;
+  vertical-align:middle; margin-left:6px;
+}
+
+/* ── SPECIAL THEOREM CARD ── */
+.theorem-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px; padding:20px 22px;
+  position:relative; overflow:hidden;
+}
+.theorem-card::before {
+  content:''; position:absolute; left:0; top:0; bottom:0; width:4px;
+}
+.tc-teal::before   { background:var(--teal); }
+.tc-rose::before   { background:var(--rose); }
+.tc-gold::before   { background:var(--gold); }
+.tc-violet::before { background:var(--violet); }
+.tc-blue::before   { background:var(--blue); }
+.tc-orange::before { background:var(--orange); }
+.tc-green::before  { background:var(--green); }
+.theorem-title {
+  font-family:'Bebas Neue',sans-serif; font-size:18px; letter-spacing:1.5px;
+  margin-bottom:8px;
+}
+.theorem-formula {
+  font-family:'JetBrains Mono',monospace; font-size:14px; font-weight:600;
+  padding:10px 14px; background:var(--surface2); border-radius:8px;
+  margin-bottom:8px; line-height:1.7;
+}
+.theorem-note { font-size:13px; color:var(--dim); font-style:italic; line-height:1.6; }
+
+/* ── WATERMARK ── */
+.watermark {
+  text-align:center; padding:10px;
+  font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:2px;
+  color:rgba(255,255,255,0.15); border-top:1px solid var(--border);
+  margin-top:60px;
+}
+
+/* ── FOOTER CTA ── */
+.footer-cta {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius:20px; padding:36px 40px;
+  text-align:center; margin-top:56px;
+  position:relative; overflow:hidden;
+}
+.footer-cta::before {
+  content:''; position:absolute; inset:0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(232,184,75,0.07) 0%, transparent 60%);
+}
+.footer-cta h2 {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(32px,5vw,56px); letter-spacing:3px; color:var(--white);
+  position:relative; z-index:1;
+}
+.footer-cta h2 span { color:var(--gold); }
+.footer-cta p { color:var(--dim); font-size:15px; margin-top:6px; margin-bottom:28px; position:relative;z-index:1; }
+.contact-row {
+  display:inline-flex; align-items:center; gap:16px;
+  background:var(--bg); border:1px solid var(--border);
+  border-radius:12px; padding:16px 24px;
+  flex-wrap:wrap; justify-content:center;
+  position:relative;z-index:1;
+}
+.cr-name { font-family:'Bebas Neue',sans-serif; font-size:20px; letter-spacing:2px; color:var(--gold); }
+.cr-meta { font-size:12px; color:var(--dim); }
+.cr-ph { font-family:'JetBrains Mono',monospace; font-size:16px; font-weight:600; color:var(--teal); }
+.cr-badge { background:var(--gold); color:var(--bg); font-weight:800; font-size:12px; padding:7px 14px; border-radius:7px; letter-spacing:.5px; }
+.cr-div { width:1px; height:32px; background:var(--border); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeIn { from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);} }
+@keyframes scaleW { from{transform:scaleX(0);opacity:0;}to{transform:scaleX(1);opacity:1;} }
+
+@media(max-width:700px){
+  .card-grid-3{grid-template-columns:1fr;}
+  .fac-strip .fac-div{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- BG GEOMETRY -->
+<div class="geo-bg">
+  <svg width="600" height="600" style="top:-100px;right:-100px;" viewBox="0 0 600 600">
+    <polygon points="300,20 580,460 20,460" stroke="white" stroke-width="1.5" fill="none"/>
+    <circle cx="300" cy="300" r="220" stroke="white" stroke-width="1" fill="none"/>
+  </svg>
+  <svg width="400" height="400" style="bottom:200px;left:-80px;" viewBox="0 0 400 400">
+    <rect x="40" y="40" width="320" height="320" rx="0" stroke="white" stroke-width="1.5" fill="none"/>
+    <circle cx="200" cy="200" r="160" stroke="white" stroke-width="1" fill="none"/>
+  </svg>
+  <svg width="300" height="300" style="top:40%;right:5%;" viewBox="0 0 300 300">
+    <polygon points="150,10 290,220 10,220" stroke="white" stroke-width="1" fill="none"/>
+  </svg>
+</div>
+
+<div class="wrapper">
+
+<!-- ══════════════════════════════ HERO ══════════════════════════════ -->
+<div class="hero">
+  <div class="hero-badge">📐 CAT Quantitative Aptitude</div>
+  <div class="hero-title">
+    <span class="t1">GEOMETRY</span>
+    <span class="t2">CHEAT SHEET</span>
+  </div>
+  <div class="hero-sub">Every formula you need — organised, visual, exam-ready</div>
+  <div class="hero-rule"></div>
+  <div class="topic-count">
+    <span class="tc tc-g">🔺 Triangles</span>
+    <span class="tc tc-r">⭕ Circles</span>
+    <span class="tc tc-b">▭ Quadrilaterals</span>
+    <span class="tc tc-v">⬡ Polygons</span>
+    <span class="tc tc-o">📦 3D Mensuration</span>
+    <span class="tc tc-gr">📍 Coordinate</span>
+  </div>
+</div>
+
+<!-- FACULTY -->
+<div class="fac-strip">
+  <div class="fac-av">MA</div>
+  <div>
+    <div class="fac-name">Mohit Agarwal</div>
+    <div class="fac-meta">Quants Expert · CAT 99.36 Percentiler · CAT QA Specialist</div>
+  </div>
+  <div class="fac-div"></div>
+  <div>
+    <div class="fac-ph-l">Contact</div>
+    <div class="fac-ph">6203285451</div>
+  </div>
+  <div class="fac-div"></div>
+  <div class="fac-badge">CAT 99.36 %ile ✦</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SECTION 1 — TRIANGLES
+══════════════════════════════════════════════════════════ -->
+<div class="sec-header theme-teal">
+  <div class="sec-icon">🔺</div>
+  <div class="sec-title-wrap">
+    <div class="sec-label">Section 01</div>
+    <div class="sec-name">Triangles</div>
+  </div>
+  <div class="sec-line"></div>
+</div>
+
+<div class="card-grid">
+
+  <!-- Area Formulas -->
+  <div class="fcard">
+    <div class="fcard-header hd-teal">
+      <div class="fcard-icon">📐</div>
+      <div class="fcard-name c-teal">Area Formulas</div>
+      <div class="fcard-tag tag-teal">High Freq</div>
+    </div>
+    <div class="fcard-figure">
+      <svg viewBox="0 0 160 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="80,8 155,92 5,92" stroke="#22D3B0" stroke-width="1.8" fill="rgba(34,211,176,0.07)"/>
+        <line x1="80" y1="8" x2="80" y2="92" stroke="#F5D070" stroke-width="1.2" stroke-dasharray="4,3"/>
+        <text x="84" y="55" fill="#F5D070" font-size="10" font-family="monospace">h</text>
+        <text x="88" y="92" fill="#22D3B0" font-size="10" font-family="monospace">b</text>
+        <text x="2" y="82" fill="#F06678" font-size="9" font-family="monospace">a</text>
+        <text x="140" y="82" fill="#F06678" font-size="9" font-family="monospace">c</text>
+      </svg>
+    </div>
+    <div class="fcard-body">
+      <div class="frow"><div class="frow-label">Base × Height</div><div class="frow-formula c-teal">A = ½ × b × h</div></div>
+      <div class="frow"><div class="frow-label">Heron's Formula</div><div class="frow-formula c-gold">A = √[s(s−a)(s−b)(s−c)]<br><span class="c-dim" style="font-size:11px">where s = (a+b+c)/2</span></div></div>
+      <div class="frow"><div class="frow-label">Two sides + angle</div><div class="frow-formula c-teal">A = ½ · ab · sin C</div></div>
+      <div class="frow"><div class="frow-label">Equilateral</div><div class="frow-formula c-gold">A = (√3/4) · a²</div></div>
+      <div class="frow"><div class="frow-label">Right triangle</div><div class="frow-formula c-teal">A = ½ × base × height</div></div>
+    </div>
+  </div>
+
+  <!-- Special Triangles -->
+  <div class="fcard">
+    <div class="fcard-header hd-teal">
+      <div class="fcard-icon">⭐</div>
+      <div class="fcard-name c-teal">Special Triangles</div>
+      <div class="fcard-tag tag-teal">Must Know</div>
+    </div>
+    <div class="fcard-body">
+      <div class="frow"><div class="frow-label">Equilateral (a)</div><div class="frow-formula">Height <span class="c-gold">= (√3/2)·a</span><br>Area <span class="c-teal">= (√3/4)·a²</span><br>Perimeter <span class="c-dim">= 3a</span></div></div>
+      <div class="divider"></div>
+      <div class="frow"><div class="frow-label">45°–45°–90°</div><div class="frow-formula">Sides <span class="c-gold">= 1 : 1 : √2</span><br>Hyp = side × <span class="c-teal">√2</span></div></div>
+      <div class="frow"><div class="frow-label">30°–60°–90°</div><div class="frow-formula">Sides <span class="c-gold">= 1 : √3 : 2</span><br>Side opp 60° = <span class="c-teal">a√3</span></div></div>
+      <div class="divider"></div>
+      <div class="frow"><div class="frow-label">Isosceles (a,a,b)</div><div class="frow-formula">Height <span class="c-gold">= √(a² − b²/4)</span></div></div>
+    </div>
+  </div>
+
+  <!-- Pythagoras & Triplets -->
+  <div class="fcard">
+    <div class="fcard-header hd-rose">
+      <div class="fcard-icon">📏</div>
+      <div class="fcard-name c-rose">Pythagoras & Triplets</div>
+      <div class="fcard-tag tag-rose">★ CAT Fav</div>
+    </div>
+    <div class="fcard-body">
+      <span class="formula-big bg-rose c-rose">a² + b² = c²</span>
+      <div class="note">c = hypotenuse (longest side)</div>
+      <div style="margin-top:12px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim);letter-spacing:1px;margin-bottom:6px">PYTHAGOREAN TRIPLETS</div>
+      <div class="triplet-grid">
+        <div class="triplet starred">3–4–5</div>
+        <div class="triplet starred">5–12–13</div>
+        <div class="triplet starred">8–15–17</div>
+        <div class="triplet">7–24–25</div>
+        <div class="triplet">9–40–41</div>
+        <div class="triplet">6–8–10</div>
+        <div class="triplet">10–24–26</div>
+        <div class="triplet">20–21–29</div>
+        <div class="triplet">11–60–61</div>
+      </div>
+      <div class="hbox bg-gold" style="margin-top:10px">
+        <span class="c-gold" style="font-family:'JetBrains Mono',monospace;font-size:12px">Multiples also valid: 6–8–10, 9–12–15…</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Centres of Triangle -->
+  <div class="fcard">
+    <div class="fcard-header hd-violet">
+      <div class="fcard-icon">🎯</div>
+      <div class="fcard-name c-violet">Triangle Centres</div>
+      <div class="fcard-tag tag-violet">Key Prop</div>
+    </div>
+    <div class="fcard-body">
+      <div class="frow"><div class="frow-label">Centroid (G)</div><div class="frow-formula c-violet">Divides median <span class="c-gold">2:1</span> from vertex<br><span class="c-dim" style="font-size:11px">G = ((x₁+x₂+x₃)/3, (y₁+y₂+y₃)/3)</span></div></div>
+      <div class="frow"><div class="frow-label">Circumradius (R)</div><div class="frow-formula c-teal">R = abc / (4·Area)<br><span class="c-dim" style="font-size:11px">For equilateral: R = a/√3</span></div></div>
+      <div class="frow"><div class="frow-label">Inradius (r)</div><div class="frow-formula c-rose">r = Area / s<br><span class="c-dim" style="font-size:11px">where s = semi-perimeter</span></div></div>
+      <div class="frow"><div class="frow-label">Equilateral r</div><div class="frow-formula c-gold">r = a / (2√3) = R/2</div></div>
+      <div class="frow"><div class="frow-label">Orthocentre</div><div class="frow-formula c-dim" style="font-size:12px">Intersection of altitudes. In right △, orthocentre = right-angle vertex</div></div>
+    </div>
+  </div>
+
+  <!-- Similarity & Congruence -->
+  <div class="fcard">
+    <div class="fcard-header hd-blue">
+      <div class="fcard-icon">🔗</div>
+      <div class="fcard-name c-blue">Similarity Rules</div>
+      <div class="fcard-tag tag-blue">Inference</div>
+    </div>
+    <div class="fcard-body">
+      <div class="frow"><div class="frow-label">AA Similarity</div><div class="frow-formula c-blue">2 angles equal → triangles similar</div></div>
+      <div class="frow"><div class="frow-label">Area ratio</div><div class="frow-formula c-gold">A₁/A₂ = (side₁/side₂)²</div></div>
+      <div class="frow"><div class="frow-label">Perimeter ratio</div><div class="frow-formula c-blue">P₁/P₂ = side₁/side₂</div></div>
+      <div class="divider"></div>
+      <div class="frow"><div class="frow-label">Mid-point theorem</div><div class="frow-formula c-teal">Line joining midpoints of 2 sides<br>∥ third side & = half its length</div></div>
+      <div class="frow"><div class="frow-label">Basic Prop. Theorem</div><div class="frow-formula c-gold">If DE ∥ BC: AD/DB = AE/EC</div></div>
+      <div class="frow"><div class="frow-label">Angle bisector</div><div class="frow-formula c-blue">BD/DC = AB/AC</div></div>
+    </div>
+  </div>
+
+  <!-- Triangle Theorems -->
+  <div class="fcard">
+    <div class="fcard-header hd-orange">
+      <div class="fcard-icon">⚡</div>
+      <div class="fcard-name c-orange">Key Theorems</div>
+      <div class="fcard-tag tag-orange">High Freq</div>
+    </div>
+    <div class="fcard-body">
+      <div class="frow"><div class="frow-label">Angle sum</div><div class="frow-formula c-orange">∠A + ∠B + ∠C = 180°</div></div>
+      <div class="frow"><div class="frow-label">Exterior angle</div><div class="frow-formula c-gold">= sum of 2 non-adjacent interior angles</div></div>
+      <div class="frow"><div class="frow-label">Median formula</div><div class="frow-formula c-orange">m²_a = (2b²+2c²−a²)/4</div></div>
+      <div class="frow"><div class="frow-label">Apollonius</div><div class="frow-formula c-teal">AB²+AC² = 2(AD²+BD²)<br><span class="c-dim" style="font-size:11px">D = midpoint of BC</span></div></div>
+      <div class="frow"><div class="frow-label">Stewart's Thm</div><div class="frow-formula c-dim" style="font-size:12px">b²m + c²n − a·m·n = a·d²<br>where d = cevian length</div></div>
+      <div class="frow"><div class="frow-label">Sum of medians</div><div class="frow-formula c-gold">Each median = ¾ × (sum from vertex to opposite side along median)</div></div>
+    </div>
+  </div>
+
+</div><!-- end card-grid -->
+
+<!-- ══════════════════════════════════════════════════════════
+     SECTION 2 — CIRCLES
+══════════════════════════════════════════════════════════ -->
+<div class="sec-header theme-rose">
+  <div class="sec-icon">⭕</div>
+  <div class="sec-title-wrap">
+    <div class="sec-label">Section 02</div>
+    <div class="sec-name">Circles</div>
+  </div>
+  <div class="sec-line"></div>
+</div>
+
+<div class="card-grid">
+
+  <!-- Basic Circle Formulas -->
+  <div class="fcard">
+    <div class="fcard-header hd-rose">
+      <div class="fcard-icon">⭕</div>
+      <div class="fcard-name c-rose">Basic Formulas</div>
+      <div class="fcard-tag tag-rose">Core</div>
+    </div>
+    <div class="fcard-figure">
+      <svg viewBox="0 0 160 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="80" cy="55" r="48" stroke="#F06678" stroke-width="1.8" fill="rgba(240,102,120,0.06)"/>
+        <line x1="80" y1="55" x2="128" y2="55" stroke="#F5D070" stroke-width="1.5"/>
+        <circle cx="80" cy="55" r="2.5" fill="#F5D070"/>
+        <text x="98" y="50" fill="#F5D070" font-size="10" font-family="monospace">r</text>
+        <line x1="32" y1="55" x2="128" y2="55" stroke="#22D3B0" stroke-width="1.2" stroke-dasharray="4,3"/>
+        <text x="56" y="70" fill="#22D3B0" font-size="10" font-family="monospace">d=2r</text>
+      </svg>
+    </div>
+    <div class="fcard-body">
+      <div class="frow"><div class="frow-label">Circumference</div><div class="frow-formula c-rose">C = 2πr = πd</div></div>
+      <div class="frow"><div class="frow-label">Area</div><div class="frow-formula c-gold">A = πr²</div></div>
+      <div class="frow"><div class="frow-label">Diameter</div><div class="frow-formula c-rose">d = 2r</div></div>
+      <div class="frow"><div class="frow-label">Arc length</div><div class="frow-formula c-teal">l = (θ/360°) × 2πr</div></div>
+      <div class="frow"><div class="frow-label">Sector area</div><div class="frow-formula c-gold">A = (θ/360°) × πr²<br>= ½ · r · l</div></div>
+      <div class="frow"><div class="frow-label">Segment area</div><div class="frow-formula c-rose">= Sector area − Triangle area</div></div>
+    </div>
+  </div>
+
+  <!-- Circle Theorems -->
+  <div class="fcard">
+    <div class="fcard-header hd-rose">
+      <div class="fcard-icon">📐</div>
+      <div class="fcard-name c-rose">Angle Theorems</div>
+      <div class="fcard-tag tag-rose">★ CAT Fav</div>
+    </div>
+    <div class="fcard-body">
+      <div class="frow"><div class="frow-label">Angle in semicircle</div><div class="frow-formula c-gold">= 90° (Thales' theorem)<span class="imp">Always</span></div></div>
+      <div class="frow"><div class="frow-label">Central angle</div><div class="frow-formula c-rose">= 2 × inscribed angle<br><span class="c-dim" style="font-size:11px">subtended by same arc</span></div></div>
+      <div class="frow"><div class="frow-label">Inscribed angle</div><div class="frow-formula c-teal">Angles in same segment are equal</div></div>
+      <div class="frow"><div class="frow-label">Cyclic quadrilateral</div><div class="frow-formula c-gold">Opposite angles sum = 180°</div></div>
+      <div class="frow"><div class="frow-label">Tangent-chord angle</div><div class="frow-formula c-rose">= inscribed angle in alternate segment</div></div>
+      <div class="frow"><div class="frow-label">Two chords inside</div><div class="frow-formula c-teal">PA × PB = PC × PD</div></div>
+      <div class="frow"><div class="frow-label">Secant-tangent</div><div class="frow-formula c-gold">PT² = PA × PB<br><span class="c-dim" style="font-size:11px">T = tangent point, P = external point</span></div></div>
+    </div>
+  </div>
+
+  <!-- Tangents & Chords -->
+  <div class="fcard">
+    <div class="fcard-header hd-teal">
+      <div class="fcard-icon">↗️</div>
+      <div class="fcard-name c-teal">Tangents & Chords</div>
+      <div class="fcard-tag tag-teal">Geometry</div>
+    </div>
+    <div class="fcard-body">
+      <div class="frow"><div class="frow-label">Tangent ⊥ radius</div><div class="frow-formula c-teal">At point of contact: tangent ⊥ radius</div></div>
+      <div class="frow"><div class="frow-label">Two tangents from ext. pt</div><div class="frow-formula c-gold">PA = PB (equal lengths)</div></div>
+      <div class="frow"><div class="frow-label">Chord from centre</div><div class="frow-formula c-teal">Perpendicular from centre bisects chord</div></div>
+      <div class="frow"><div class="frow-label">Chord length</div><div class="frow-formula c-gold">= 2√(r² − d²)<br><span class="c-dim" style="font-size:11px">d = dist. from centre to chord</span></div></div>
+      <div class="frow"><div class="frow-label">Equal chords</div><div class="frow-formula c-teal">Equidistant from the centre</div></div>
+      <div class="frow"><div class="frow-label">Two circles (ext. tangent)</div><div class="frow-formula c-gold">Length = √[d²−(r₁−r₂)²]</div></div>
+      <div class="frow"><div class="frow-label">Two circles (int. tangent)</div><div class="frow-formula c-rose">Length = √[d²−(r₁+r₂)²]</div></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SECTION 3 — QUADRILATERALS
+══════════════════════════════════════════════════════════ -->
+<div class="sec-header theme-blue">
+  <div class="sec-icon">▭</div>
+  <div class="sec-title-wrap">
+    <div class="sec-label">Section 03</div>
+    <div class="sec-name">Quadrilaterals</div>
+  </div>
+  <div class="sec-line"></div>
+</div>
+
+<div class="card-grid card-grid-2">
+
+  <!-- Rectangle & Square -->
+  <div class="fcard">
+    <div class="fcard-header hd-blue">
+      <div class="fcard-icon">▭</div>
+      <div class="fcard-name c-blue">Rectangle & Square</div>
+      <div class="fcard-tag tag-blue">Basic</div>
+    </div>
+    <div class="fcard-body">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--blue);letter-spacing:1.5px;margin-bottom:8px">RECTANGLE (l × b)</div>
+          <div class="frow" style="display:block;padding:4px 0"><div class="frow-formula c-blue">Area = l × b</div></div>
+          <div class="frow" style="display:block;padding:4px 0"><div class="frow-formula c-gold">Perimeter = 2(l+b)</div></div>
+          <div class="frow" style="display:block;padding:4px 0"><div class="frow-formula c-blue">Diagonal = √(l²+b²)</div></div>
+        </div>
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:1.5px;margin-bottom:8px">SQUARE (side a)</div>
+          <div class="frow" style="display:block;padding:4px 0"><div class="frow-formula c-gold">Area = a²</div></div>
+          <div class="frow" style="display:block;padding:4px 0"><div class="frow-formula c-blue">Perimeter = 4a</div></div>
+          <div class="frow" style="display:block;padding:4px 0"><div class="frow-formula c-gold">Diagonal = a√2</div></div>
+        </div>
+      </div>
+      <div class="hbox bg-blue" style="margin-top:10px">
+        <span class="c-blue" style="font-size:12px">📌 Square: diagonals bisect each other at 90°</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Parallelogram, Rhombus, Trapezium -->
+  <div class="fcard">
+    <div class="fcard-header hd-blue">
+      <div class="fcard-icon">⬡</div>
+      <div class="fcard-name c-blue">Parallelogram · Rhombus · Trapezium</div>
+      <div class="fcard-tag tag-blue">Core</div>
+    </div>
+    <div class="fcard-body">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--violet);letter-spacing:1.5px;margin-bottom:6px">PARALLELOGRAM (base b, height h)</div>
+      <div class="frow"><div class="frow-label">Area</div><div class="frow-formula c-violet">= base × height = b × h</div></div>
+      <div class="frow"><div class="frow-label">Also</div><div class="frow-formula c-gold">= ab · sin θ  (a, b = sides, θ = included angle)</div></div>
+      <div class="divider"></div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--rose);letter-spacing:1.5px;margin-bottom:6px;margin-top:4px">RHOMBUS (diagonals d₁, d₂)</div>
+      <div class="frow"><div class="frow-label">Area</div><div class="frow-formula c-rose">= ½ × d₁ × d₂</div></div>
+      <div class="frow"><div class="frow-label">Side</div><div class="frow-formula c-gold">= ½√(d₁²+d₂²)</div></div>
+      <div class="divider"></div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--teal);letter-spacing:1.5px;margin-bottom:6px;margin-top:4px">TRAPEZIUM (parallel sides a, b; height h)</div>
+      <div class="frow"><div class="frow-label">Area</div><div class="frow-formula c-teal">= ½ × (a + b) × h</div></div>
+      <div class="frow"><div class="frow-label">Isosceles trap.</div><div class="frow-formula c-gold">diagonals are equal</div></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SECTION 4 — POLYGONS
+══════════════════════════════════════════════════════════ -->
+<div class="sec-header theme-violet">
+  <div class="sec-icon">⬡</div>
+  <div class="sec-title-wrap">
+    <div class="sec-label">Section 04</div>
+    <div class="sec-name">Polygons</div>
+  </div>
+  <div class="sec-line"></div>
+</div>
+
+<div class="card-grid card-grid-2">
+
+  <div class="fcard">
+    <div class="fcard-header hd-violet">
+      <div class="fcard-icon">🔷</div>
+      <div class="fcard-name c-violet">Regular Polygon (n sides, side a)</div>
+      <div class="fcard-tag tag-violet">Formula</div>
+    </div>
+    <div class="fcard-body">
+      <div class="frow"><div class="frow-label">Sum of interior angles</div><div class="frow-formula c-violet">= (n − 2) × 180°</div></div>
+      <div class="frow"><div class="frow-label">Each interior angle</div><div class="frow-formula c-gold">= (n−2) × 180° / n</div></div>
+      <div class="frow"><div class="frow-label">Each exterior angle</div><div class="frow-formula c-violet">= 360° / n</div></div>
+      <div class="frow"><div class="frow-label">Sum of exterior angles</div><div class="frow-formula c-teal">= 360° (always)</div></div>
+      <div class="frow"><div class="frow-label">No. of diagonals</div><div class="frow-formula c-gold">= n(n−3)/2</div></div>
+      <div class="frow"><div class="frow-label">Area (regular)</div><div class="frow-formula c-violet">= (n·a²/4) · cot(π/n)</div></div>
+    </div>
+  </div>
+
+  <div class="fcard">
+    <div class="fcard-header hd-violet">
+      <div class="fcard-icon">📊</div>
+      <div class="fcard-name c-violet">Polygon Quick Reference</div>
+      <div class="fcard-tag tag-violet">Table</div>
+    </div>
+    <div class="fcard-body" style="padding-top:8px">
+      <table style="width:100%;border-collapse:collapse;font-family:'JetBrains Mono',monospace;font-size:12.5px;">
+        <tr style="border-bottom:1px solid var(--border)">
+          <th style="padding:7px 6px;text-align:left;color:var(--dim);font-size:10px;letter-spacing:1px">SHAPE</th>
+          <th style="padding:7px 6px;text-align:center;color:var(--dim);font-size:10px;letter-spacing:1px">SIDES</th>
+          <th style="padding:7px 6px;text-align:center;color:var(--dim);font-size:10px;letter-spacing:1px">INT. ANGLE</th>
+          <th style="padding:7px 6px;text-align:center;color:var(--dim);font-size:10px;letter-spacing:1px">DIAGONALS</th>
+        </tr>
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="padding:6px;color:var(--teal)">Triangle</td><td style="padding:6px;text-align:center">3</td><td style="padding:6px;text-align:center;color:var(--gold)">60°</td><td style="padding:6px;text-align:center">0</td></tr>
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="padding:6px;color:var(--blue)">Square</td><td style="padding:6px;text-align:center">4</td><td style="padding:6px;text-align:center;color:var(--gold)">90°</td><td style="padding:6px;text-align:center">2</td></tr>
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="padding:6px;color:var(--rose)">Pentagon</td><td style="padding:6px;text-align:center">5</td><td style="padding:6px;text-align:center;color:var(--gold)">108°</td><td style="padding:6px;text-align:center">5</td></tr>
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="padding:6px;color:var(--violet)">Hexagon</td><td style="padding:6px;text-align:center">6</td><td style="padding:6px;text-align:center;color:var(--gold)">120°</td><td style="padding:6px;text-align:center">9</td></tr>
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="padding:6px;color:var(--orange)">Octagon</td><td style="padding:6px;text-align:center">8</td><td style="padding:6px;text-align:center;color:var(--gold)">135°</td><td style="padding:6px;text-align:center">20</td></tr>
+        <tr><td style="padding:6px;color:var(--green)">Decagon</td><td style="padding:6px;text-align:center">10</td><td style="padding:6px;text-align:center;color:var(--gold)">144°</td><td style="padding:6px;text-align:center">35</td></tr>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SECTION 5 — 2D MENSURATION
+══════════════════════════════════════════════════════════ -->
+<div class="sec-header theme-green">
+  <div class="sec-icon">🗺️</div>
+  <div class="sec-title-wrap">
+    <div class="sec-label">Section 05</div>
+    <div class="sec-name">2D Mensuration — Area & Perimeter</div>
+  </div>
+  <div class="sec-line"></div>
+</div>
+
+<div class="card-grid card-grid-3">
+  <div class="theorem-card tc-teal">
+    <div class="theorem-title c-teal">Circle</div>
+    <div class="theorem-formula">Area = πr²<br>Perimeter = 2πr</div>
+    <div class="theorem-note">Semi-circle area = πr²/2<br>Semi-circle perimeter = πr + 2r</div>
+  </div>
+  <div class="theorem-card tc-rose">
+    <div class="theorem-title c-rose">Triangle</div>
+    <div class="theorem-formula">Area = ½bh<br>= √[s(s−a)(s−b)(s−c)]</div>
+    <div class="theorem-note">Perimeter = a + b + c</div>
+  </div>
+  <div class="theorem-card tc-blue">
+    <div class="theorem-title c-blue">Rectangle</div>
+    <div class="theorem-formula">Area = l × b<br>Perimeter = 2(l + b)</div>
+    <div class="theorem-note">Diagonal = √(l² + b²)</div>
+  </div>
+  <div class="theorem-card tc-gold">
+    <div class="theorem-title c-gold">Rhombus</div>
+    <div class="theorem-formula">Area = ½ × d₁ × d₂<br>Perimeter = 4a</div>
+    <div class="theorem-note">Side a = ½√(d₁²+d₂²)<br>Diagonals bisect at 90°</div>
+  </div>
+  <div class="theorem-card tc-violet">
+    <div class="theorem-title c-violet">Trapezium</div>
+    <div class="theorem-formula">Area = ½(a+b)×h</div>
+    <div class="theorem-note">a, b = parallel sides<br>h = perpendicular height</div>
+  </div>
+  <div class="theorem-card tc-orange">
+    <div class="theorem-title c-orange">Regular Hexagon (a)</div>
+    <div class="theorem-formula">Area = 3√3/2 × a²<br>Perimeter = 6a</div>
+    <div class="theorem-note">6 equilateral triangles<br>R = a,  r = a√3/2</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SECTION 6 — 3D MENSURATION
+══════════════════════════════════════════════════════════ -->
+<div class="sec-header theme-orange">
+  <div class="sec-icon">📦</div>
+  <div class="sec-title-wrap">
+    <div class="sec-label">Section 06</div>
+    <div class="sec-name">3D Mensuration — Volume & Surface Area</div>
+  </div>
+  <div class="sec-line"></div>
+</div>
+
+<div class="card-grid">
+
+  <!-- Cube & Cuboid -->
+  <div class="fcard">
+    <div class="fcard-header hd-orange">
+      <div class="fcard-icon">📦</div>
+      <div class="fcard-name c-orange">Cube & Cuboid</div>
+      <div class="fcard-tag tag-orange">Core</div>
+    </div>
+    <div class="fcard-body">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--orange);letter-spacing:1.5px;margin-bottom:6px">CUBE (side a)</div>
+      <div class="frow"><div class="frow-label">Volume</div><div class="frow-formula c-orange">V = a³</div></div>
+      <div class="frow"><div class="frow-label">Total SA</div><div class="frow-formula c-gold">= 6a²</div></div>
+      <div class="frow"><div class="frow-label">Lateral SA</div><div class="frow-formula c-orange">= 4a²</div></div>
+      <div class="frow"><div class="frow-label">Diagonal</div><div class="frow-formula c-gold">= a√3</div></div>
+      <div class="divider"></div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--teal);letter-spacing:1.5px;margin-bottom:6px;margin-top:4px">CUBOID (l × b × h)</div>
+      <div class="frow"><div class="frow-label">Volume</div><div class="frow-formula c-teal">V = l × b × h</div></div>
+      <div class="frow"><div class="frow-label">Total SA</div><div class="frow-formula c-gold">= 2(lb + bh + lh)</div></div>
+      <div class="frow"><div class="frow-label">Lateral SA</div><div class="frow-formula c-teal">= 2h(l + b)</div></div>
+      <div class="frow"><div class="frow-label">Diagonal</div><div class="frow-formula c-gold">= √(l²+b²+h²)</div></div>
+    </div>
+  </div>
+
+  <!-- Cylinder & Cone -->
+  <div class="fcard">
+    <div class="fcard-header hd-orange">
+      <div class="fcard-icon">🥫</div>
+      <div class="fcard-name c-orange">Cylinder & Cone</div>
+      <div class="fcard-tag tag-orange">★ CAT Fav</div>
+    </div>
+    <div class="fcard-body">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--rose);letter-spacing:1.5px;margin-bottom:6px">CYLINDER (r = radius, h = height)</div>
+      <div class="frow"><div class="frow-label">Volume</div><div class="frow-formula c-rose">V = πr²h</div></div>
+      <div class="frow"><div class="frow-label">Curved SA</div><div class="frow-formula c-gold">= 2πrh</div></div>
+      <div class="frow"><div class="frow-label">Total SA</div><div class="frow-formula c-rose">= 2πr(h + r)</div></div>
+      <div class="divider"></div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--violet);letter-spacing:1.5px;margin-bottom:6px;margin-top:4px">CONE (r = base radius, h = height, l = slant)</div>
+      <div class="frow"><div class="frow-label">Slant height</div><div class="frow-formula c-violet">l = √(r² + h²)</div></div>
+      <div class="frow"><div class="frow-label">Volume</div><div class="frow-formula c-gold">V = ⅓πr²h</div></div>
+      <div class="frow"><div class="frow-label">Curved SA</div><div class="frow-formula c-violet">= πrl</div></div>
+      <div class="frow"><div class="frow-label">Total SA</div><div class="frow-formula c-gold">= πr(l + r)</div></div>
+    </div>
+  </div>
+
+  <!-- Sphere & Frustum -->
+  <div class="fcard">
+    <div class="fcard-header hd-orange">
+      <div class="fcard-icon">🌐</div>
+      <div class="fcard-name c-orange">Sphere & Frustum</div>
+      <div class="fcard-tag tag-orange">Advanced</div>
+    </div>
+    <div class="fcard-body">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--teal);letter-spacing:1.5px;margin-bottom:6px">SPHERE (radius r)</div>
+      <div class="frow"><div class="frow-label">Volume</div><div class="frow-formula c-teal">V = (4/3)πr³</div></div>
+      <div class="frow"><div class="frow-label">Surface area</div><div class="frow-formula c-gold">= 4πr²</div></div>
+      <div class="divider"></div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--rose);letter-spacing:1.5px;margin-bottom:6px;margin-top:4px">HEMISPHERE (radius r)</div>
+      <div class="frow"><div class="frow-label">Volume</div><div class="frow-formula c-rose">V = (2/3)πr³</div></div>
+      <div class="frow"><div class="frow-label">Curved SA</div><div class="frow-formula c-gold">= 2πr²</div></div>
+      <div class="frow"><div class="frow-label">Total SA</div><div class="frow-formula c-rose">= 3πr²</div></div>
+      <div class="divider"></div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--violet);letter-spacing:1.5px;margin-bottom:6px;margin-top:4px">FRUSTUM (R, r = radii, h = height, l = slant)</div>
+      <div class="frow"><div class="frow-label">Slant height</div><div class="frow-formula c-violet">l = √[h²+(R−r)²]</div></div>
+      <div class="frow"><div class="frow-label">Volume</div><div class="frow-formula c-gold">V = ⅓πh(R²+r²+Rr)</div></div>
+      <div class="frow"><div class="frow-label">Curved SA</div><div class="frow-formula c-violet">= π(R+r)l</div></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SECTION 7 — COORDINATE GEOMETRY
+══════════════════════════════════════════════════════════ -->
+<div class="sec-header theme-green">
+  <div class="sec-icon">📍</div>
+  <div class="sec-title-wrap">
+    <div class="sec-label">Section 07</div>
+    <div class="sec-name">Coordinate Geometry</div>
+  </div>
+  <div class="sec-line"></div>
+</div>
+
+<div class="card-grid card-grid-2">
+
+  <div class="fcard">
+    <div class="fcard-header hd-green">
+      <div class="fcard-icon">📍</div>
+      <div class="fcard-name c-green">Points & Lines</div>
+      <div class="fcard-tag tag-green">Core</div>
+    </div>
+    <div class="fcard-body">
+      <div class="frow"><div class="frow-label">Distance</div><div class="frow-formula c-green">d = √[(x₂−x₁)²+(y₂−y₁)²]</div></div>
+      <div class="frow"><div class="frow-label">Midpoint</div><div class="frow-formula c-gold">M = ((x₁+x₂)/2, (y₁+y₂)/2)</div></div>
+      <div class="frow"><div class="frow-label">Section formula (m:n)</div><div class="frow-formula c-green">x = (mx₂+nx₁)/(m+n)<br>y = (my₂+ny₁)/(m+n)</div></div>
+      <div class="frow"><div class="frow-label">Slope</div><div class="frow-formula c-gold">m = (y₂−y₁)/(x₂−x₁) = tan θ</div></div>
+      <div class="frow"><div class="frow-label">Parallel lines</div><div class="frow-formula c-green">m₁ = m₂</div></div>
+      <div class="frow"><div class="frow-label">Perpendicular lines</div><div class="frow-formula c-gold">m₁ × m₂ = −1</div></div>
+    </div>
+  </div>
+
+  <div class="fcard">
+    <div class="fcard-header hd-green">
+      <div class="fcard-icon">📐</div>
+      <div class="fcard-name c-green">Line Equations & Area</div>
+      <div class="fcard-tag tag-green">Formulae</div>
+    </div>
+    <div class="fcard-body">
+      <div class="frow"><div class="frow-label">Slope-intercept</div><div class="frow-formula c-green">y = mx + c</div></div>
+      <div class="frow"><div class="frow-label">Point-slope form</div><div class="frow-formula c-gold">y−y₁ = m(x−x₁)</div></div>
+      <div class="frow"><div class="frow-label">Two-point form</div><div class="frow-formula c-green">(y−y₁)/(y₂−y₁) = (x−x₁)/(x₂−x₁)</div></div>
+      <div class="frow"><div class="frow-label">Intercept form</div><div class="frow-formula c-gold">x/a + y/b = 1</div></div>
+      <div class="frow"><div class="frow-label">Distance: point to line</div><div class="frow-formula c-green">d = |ax₁+by₁+c| / √(a²+b²)</div></div>
+      <div class="frow"><div class="frow-label">Area of triangle</div><div class="frow-formula c-gold">= ½|x₁(y₂−y₃)+x₂(y₃−y₁)+x₃(y₁−y₂)|</div></div>
+      <div class="frow"><div class="frow-label">Collinear points</div><div class="frow-formula c-green">Area of triangle = 0</div></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SECTION 8 — TRIGONOMETRY BASICS
+══════════════════════════════════════════════════════════ -->
+<div class="sec-header theme-gold">
+  <div class="sec-icon">📡</div>
+  <div class="sec-title-wrap">
+    <div class="sec-label">Section 08</div>
+    <div class="sec-name">Trigonometry for CAT</div>
+  </div>
+  <div class="sec-line"></div>
+</div>
+
+<div class="card-grid card-grid-2">
+
+  <div class="fcard">
+    <div class="fcard-header hd-gold">
+      <div class="fcard-icon">📐</div>
+      <div class="fcard-name c-gold">Ratios & Identities</div>
+      <div class="fcard-tag tag-gold">Core</div>
+    </div>
+    <div class="fcard-body">
+      <div class="frow"><div class="frow-label">sin θ</div><div class="frow-formula c-gold">= Opposite / Hypotenuse</div></div>
+      <div class="frow"><div class="frow-label">cos θ</div><div class="frow-formula c-teal">= Adjacent / Hypotenuse</div></div>
+      <div class="frow"><div class="frow-label">tan θ</div><div class="frow-formula c-rose">= Opposite / Adjacent = sin/cos</div></div>
+      <div class="frow"><div class="frow-label">cosec, sec, cot</div><div class="frow-formula c-dim">= 1/sin, 1/cos, 1/tan</div></div>
+      <div class="divider"></div>
+      <div class="frow"><div class="frow-label">Pythagorean</div><div class="frow-formula c-gold">sin²θ + cos²θ = 1<br>sec²θ − tan²θ = 1<br>cosec²θ − cot²θ = 1</div></div>
+    </div>
+  </div>
+
+  <div class="fcard">
+    <div class="fcard-header hd-gold">
+      <div class="fcard-icon">📊</div>
+      <div class="fcard-name c-gold">Standard Values Table</div>
+      <div class="fcard-tag tag-gold">Must Memorise</div>
+    </div>
+    <div class="fcard-body" style="padding-top:8px">
+      <table style="width:100%;border-collapse:collapse;font-family:'JetBrains Mono',monospace;font-size:12.5px;">
+        <tr style="border-bottom:1px solid var(--border)">
+          <th style="padding:7px 4px;text-align:center;color:var(--gold);font-size:11px">θ →</th>
+          <th style="padding:7px 4px;text-align:center;color:var(--dim);font-size:11px">0°</th>
+          <th style="padding:7px 4px;text-align:center;color:var(--dim);font-size:11px">30°</th>
+          <th style="padding:7px 4px;text-align:center;color:var(--dim);font-size:11px">45°</th>
+          <th style="padding:7px 4px;text-align:center;color:var(--dim);font-size:11px">60°</th>
+          <th style="padding:7px 4px;text-align:center;color:var(--dim);font-size:11px">90°</th>
+        </tr>
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.04)">
+          <td style="padding:7px 4px;text-align:center;color:var(--gold)">sin</td>
+          <td style="padding:7px 4px;text-align:center;color:var(--teal)">0</td>
+          <td style="padding:7px 4px;text-align:center;color:var(--teal)">½</td>
+          <td style="padding:7px 4px;text-align:center;color:var(--teal)">1/√2</td>
+          <td style="padding:7px 4px;text-align:center;color:var(--teal)">√3/2</td>
+          <td style="padding:7px 4px;text-align:center;color:var(--teal)">1</td>
+        </tr>
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.04)">
+          <td style="padding:7px 4px;text-align:center;color:var(--gold)">cos</td>
+          <td style="padding:7px 4px;text-align:center;color:var(--rose)">1</td>
+          <td style="padding:7px 4px;text-align:center;color:var(--rose)">√3/2</td>
+          <td style="padding:7px 4px;text-align:center;color:var(--rose)">1/√2</td>
+          <td style="padding:7px 4px;text-align:center;color:var(--rose)">½</td>
+          <td style="padding:7px 4px;text-align:center;color:var(--rose)">0</td>
+        </tr>
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.04)">
+          <td style="padding:7px 4px;text-align:center;color:var(--gold)">tan</td>
+          <td style="padding:7px 4px;text-align:center;color:var(--violet)">0</td>
+          <td style="padding:7px 4px;text-align:center;color:var(--violet)">1/√3</td>
+          <td style="padding:7px 4px;text-align:center;color:var(--violet)">1</td>
+          <td style="padding:7px 4px;text-align:center;color:var(--violet)">√3</td>
+          <td style="padding:7px 4px;text-align:center;color:var(--violet)">∞</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SECTION 9 — IMPORTANT THEOREMS QUICK FIRE
+══════════════════════════════════════════════════════════ -->
+<div class="sec-header theme-rose">
+  <div class="sec-icon">⚡</div>
+  <div class="sec-title-wrap">
+    <div class="sec-label">Section 09 — CAT Favourites</div>
+    <div class="sec-name">Quick-Fire Theorems & Properties</div>
+  </div>
+  <div class="sec-line"></div>
+</div>
+
+<div class="card-grid card-grid-3">
+  <div class="theorem-card tc-teal">
+    <div class="theorem-title c-teal">Thales' Theorem</div>
+    <div class="theorem-formula">Angle in a semicircle = 90°</div>
+    <div class="theorem-note">If AB is diameter & C is on circle, ∠ACB = 90°. Most common circle question in CAT.</div>
+  </div>
+  <div class="theorem-card tc-gold">
+    <div class="theorem-title c-gold">Mid-Point Theorem</div>
+    <div class="theorem-formula">Line joining midpoints ∥ base, = ½ base</div>
+    <div class="theorem-note">If D, E are midpoints of AB, AC: DE ∥ BC and DE = BC/2.</div>
+  </div>
+  <div class="theorem-card tc-rose">
+    <div class="theorem-title c-rose">Angle Bisector Theorem</div>
+    <div class="theorem-formula">BD/DC = AB/AC</div>
+    <div class="theorem-note">Bisector of angle A in △ABC divides BC in ratio of adjacent sides.</div>
+  </div>
+  <div class="theorem-card tc-blue">
+    <div class="theorem-title c-blue">Apollonius Theorem</div>
+    <div class="theorem-formula">AB²+AC² = 2(AD²+BD²)</div>
+    <div class="theorem-note">D is midpoint of BC. Used to find length of median from A.</div>
+  </div>
+  <div class="theorem-card tc-violet">
+    <div class="theorem-title c-violet">Cyclic Quadrilateral</div>
+    <div class="theorem-formula">∠A + ∠C = 180°, ∠B + ∠D = 180°</div>
+    <div class="theorem-note">Opposite angles of a cyclic quad are supplementary. Area by Brahmagupta's formula.</div>
+  </div>
+  <div class="theorem-card tc-orange">
+    <div class="theorem-title c-orange">Power of a Point</div>
+    <div class="theorem-formula">PA × PB = PC × PD</div>
+    <div class="theorem-note">For two chords intersecting inside a circle. If P is external: PT² = PA × PB.</div>
+  </div>
+  <div class="theorem-card tc-green">
+    <div class="theorem-title c-green">Tangent-Secant Rule</div>
+    <div class="theorem-formula">PT² = PA × PB</div>
+    <div class="theorem-note">P = external point, PT = tangent, PA × PB = secant through A & B.</div>
+  </div>
+  <div class="theorem-card tc-teal">
+    <div class="theorem-title c-teal">Centroid Property</div>
+    <div class="theorem-formula">Divides each median in 2 : 1</div>
+    <div class="theorem-note">From vertex. Also: centroid = (x̄, ȳ) = average of all 3 vertices.</div>
+  </div>
+  <div class="theorem-card tc-rose">
+    <div class="theorem-title c-rose">Exterior Angle Theorem</div>
+    <div class="theorem-formula">Ext. ∠ = Sum of 2 opp. int. ∠s</div>
+    <div class="theorem-note">An exterior angle of a triangle = sum of the two non-adjacent interior angles.</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     QUICK CONVERSION CHEAT
+══════════════════════════════════════════════════════════ -->
+<div class="sec-header theme-gold">
+  <div class="sec-icon">🔢</div>
+  <div class="sec-title-wrap">
+    <div class="sec-label">Bonus</div>
+    <div class="sec-name">Useful Values & π Conversions</div>
+  </div>
+  <div class="sec-line"></div>
+</div>
+
+<div class="card-grid card-grid-2">
+  <div class="fcard">
+    <div class="fcard-header hd-gold">
+      <div class="fcard-icon">π</div>
+      <div class="fcard-name c-gold">π and √ Quick Values</div>
+      <div class="fcard-tag tag-gold">Memorise</div>
+    </div>
+    <div class="fcard-body">
+      <div class="frow"><div class="frow-label">π</div><div class="frow-formula c-gold">≈ 3.14159  ≈ 22/7</div></div>
+      <div class="frow"><div class="frow-label">π²</div><div class="frow-formula c-gold">≈ 9.87</div></div>
+      <div class="frow"><div class="frow-label">√2</div><div class="frow-formula c-teal">≈ 1.414</div></div>
+      <div class="frow"><div class="frow-label">√3</div><div class="frow-formula c-teal">≈ 1.732</div></div>
+      <div class="frow"><div class="frow-label">√5</div><div class="frow-formula c-teal">≈ 2.236</div></div>
+      <div class="frow"><div class="frow-label">1/√2</div><div class="frow-formula c-rose">≈ 0.707</div></div>
+      <div class="frow"><div class="frow-label">1/√3</div><div class="frow-formula c-rose">≈ 0.577</div></div>
+      <div class="frow"><div class="frow-label">√3/2</div><div class="frow-formula c-rose">≈ 0.866</div></div>
+    </div>
+  </div>
+
+  <div class="fcard">
+    <div class="fcard-header hd-gold">
+      <div class="fcard-icon">⚠️</div>
+      <div class="fcard-name c-gold">CAT Geometry — Common Traps</div>
+      <div class="fcard-tag tag-gold">Watch Out</div>
+    </div>
+    <div class="fcard-body">
+      <div class="frow"><div class="frow-label">Trap 1</div><div class="frow-formula c-rose" style="font-size:12.5px">Area scales as square of sides<br><span class="c-dim">If side doubles → area × 4</span></div></div>
+      <div class="frow"><div class="frow-label">Trap 2</div><div class="frow-formula c-rose" style="font-size:12.5px">Volume scales as cube of sides<br><span class="c-dim">If radius doubles → volume × 8</span></div></div>
+      <div class="frow"><div class="frow-label">Trap 3</div><div class="frow-formula c-rose" style="font-size:12.5px">Angle in semicircle = 90° always<br><span class="c-dim">Regardless of triangle size</span></div></div>
+      <div class="frow"><div class="frow-label">Trap 4</div><div class="frow-formula c-rose" style="font-size:12.5px">Diagonal of square ≠ side<br><span class="c-dim">Diagonal = side × √2</span></div></div>
+      <div class="frow"><div class="frow-label">Trap 5</div><div class="frow-formula c-rose" style="font-size:12.5px">Inradius ≠ Circumradius<br><span class="c-dim">For equilateral: R = 2r</span></div></div>
+      <div class="frow"><div class="frow-label">Trap 6</div><div class="frow-formula c-rose" style="font-size:12.5px">Heron's uses semi-perimeter s<br><span class="c-dim">s = (a+b+c)/2, not a+b+c</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     FOOTER CTA
+══════════════════════════════════════════════════════════ -->
+<div class="footer-cta">
+  <h2>MASTER <span>GEOMETRY</span> FOR CAT</h2>
+  <p>Practise these formulas with 500+ CAT-level geometry questions under expert guidance</p>
+  <div class="contact-row">
+    <div class="fac-av">MA</div>
+    <div>
+      <div class="cr-name">Mohit Agarwal</div>
+      <div class="cr-meta">Quants Expert · CAT QA Specialist · 3-Year CAT Analysis</div>
+    </div>
+    <div class="cr-div"></div>
+    <div>
+      <div class="fac-ph-l">Contact Now</div>
+      <div class="cr-ph">6203285451</div>
+    </div>
+    <div class="cr-div"></div>
+    <div class="cr-badge">CAT 99.36 %ile ✦</div>
+  </div>
+</div>
+
+</div><!-- end wrapper -->
+<div class="watermark">GEOMETRY CHEAT SHEET BY MOHIT AGARWAL — CAT 99.36 PERCENTILER — 6203285451 — QA SPECIALIST</div>
+</body>
+</html>
